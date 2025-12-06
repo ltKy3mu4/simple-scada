@@ -1,34 +1,32 @@
 package ru.mpei.scada.controller;
 
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
-import ru.mpei.scada.model.Measurement;
+import ru.mpei.scada.model.domain.Measurement;
+import ru.mpei.scada.model.dto.MeasurementDto;
 import ru.mpei.scada.service.MeasurementsService;
 
 import java.util.List;
 
+@RequiredArgsConstructor
 @RestController
 public class MeasurementsController {
 
-    @Autowired
-    public MeasurementsController(MeasurementsService service) {
-        this.measurementsService = service;
-    }
-
     private final MeasurementsService measurementsService;
 
-    @PostMapping(value = "/measurements/")
-    public void save(@RequestBody Measurement dto, @RequestHeader("Lol-Auth") String header){
-        measurementsService.save(dto);
+    @PostMapping(value = "/measurements/{equipment_id}")
+    public void save(@PathVariable Long equipment_id, @RequestBody MeasurementDto dto){
+        measurementsService.save(equipment_id, dto);
     }
 
     @GetMapping(value = "/measurements/{eqId}")
-    public List<Measurement> getForEquipment(@PathVariable("eqId") String equipmentId){
+    public List<MeasurementDto> getForEquipment(@PathVariable("eqId") Long equipmentId){
         return measurementsService.getAllForEquipment(equipmentId);
     }
 
     @GetMapping(value = "/measurements/")
-    public List<Measurement> getForEquipment2(@RequestParam("equipmentId") String equipmentId){
+    public List<MeasurementDto> getForEquipment2(@RequestParam("equipmentId") Long equipmentId){
         return measurementsService.getAllForEquipment(equipmentId);
     }
 

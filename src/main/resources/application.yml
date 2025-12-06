@@ -1,6 +1,39 @@
+server:
+  port: 9095
+
 spring:
   application:
     name: scada
+  jpa:
+    database: POSTGRESQL
+    show-sql: true
 
-server:
-  port: 9095
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:5432/mpei
+    username: postgres
+#    password: postgres
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    password: Assassin1993
